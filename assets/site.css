@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;650&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #1a0b2e;
+  --panel: #2d1b4e;
+  --text: #f5f3ff;
+  --accent: #3ddc97;
+  --pixel: "Press Start 2P", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg) url(garden.webp) center bottom / cover fixed no-repeat;
+  color: var(--text);
+  font: 400 1.125rem/1.55 Rubik, Arial, sans-serif;
+}
+header { background: #1a0b2edd; border-bottom: 2px solid #97759e; }
+.brand {
+  display: flex; align-items: center; gap: 14px; width: fit-content;
+  padding: 8px 0; margin-left: max(5vw, calc((100vw - 1160px)/2));
+  font-weight: 650; color: inherit; text-decoration: none;
+}
+.brand img { width: 54px; }
+main { width: min(100% - 40px, 1040px); margin: auto; padding: 38px 0 48px; }
+h1, h2, .nickname, .button { font-family: var(--pixel); }
+h1 { font-size: clamp(1.45rem, 3.1vw, 3rem); line-height: 1.5; margin: 0; }
+h2 { font-size: clamp(.95rem, 1.7vw, 1.35rem); line-height: 1.6; margin: 0; }
+p { margin: 0; }
+.intro, .hint { text-align: center; text-shadow: 0 2px 3px var(--bg); }
+.motto { font-size: clamp(1rem, 2vw, 1.45rem); margin: 8px 0 26px; }
+.hint { margin-bottom: 18px; }
+.touch-hint { display: none; }
+@media (hover:none) { .mouse-hint { display:none; } .touch-hint { display:inline; } }
+.roster { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(12px,2vw,32px); }
+.card { display: block; color: var(--accent); text-decoration: none; text-align: center; perspective: 950px; }
+.flip { display: block; position: relative; aspect-ratio: 269 / 387; transform-style: preserve-3d; transition: transform .48s ease-in-out; }
+.face {
+  position: absolute; inset: 0; display: block; backface-visibility: hidden;
+  clip-path: polygon(5% 0,95% 0,95% 1%,98% 1%,98% 3%,100% 3%,100% 97%,98% 97%,98% 99%,95% 99%,95% 100%,5% 100%,5% 99%,2% 99%,2% 97%,0 97%,0 3%,2% 3%,2% 1%,5% 1%);
+}
+.back { background: url(back.webp) center / 100% 100%; }
+.front { transform: rotateY(180deg); background: var(--accent); padding: 5px; }
+.portrait { width:100%; height:100%; display:block; object-fit: cover; image-rendering: pixelated; }
+.nickname { display: block; opacity: 0; margin-top: 10px; font-size: clamp(.8rem,1.3vw,1.05rem); transition: opacity .2s; }
+.card:focus-visible .flip, .card.is-open .flip { transform: rotateY(180deg); }
+.card:focus-visible .nickname, .card.is-open .nickname { opacity: 1; }
+@media (hover:hover) and (pointer:fine) {
+  .card:hover .flip { transform: rotateY(180deg); }
+  .card:hover .nickname { opacity: 1; }
+}
+:focus-visible { outline: 3px dashed var(--accent); outline-offset: 5px; }
+.idea {
+  display:flex; align-items:center; gap: clamp(18px,4vw,54px); margin-top:26px;
+  background:var(--panel); border:3px double #b99ac3; box-shadow:5px 5px 0 var(--bg);
+}
+.idea img { width:32%; max-width:280px; align-self:stretch; object-fit:cover; }
+.idea div { padding:16px 16px 16px 0; }
+.idea p { margin-top:6px; }
+.profile { display:grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap: clamp(32px,5vw,78px); min-height:80vh; }
+.art { border: 6px double #d5bfd1; background:var(--panel); padding:8px; box-shadow:7px 7px 0 #130924; }
+.art img { aspect-ratio: 3/4; }
+.bio { padding:20px; background:#1a0b2ee8; }
+.bio h1 { color:var(--accent); }
+.role { font-size:1.35rem; margin:8px 0 24px; }
+.detail { display:flex; gap:18px; align-items:center; margin:20px 0; }
+.detail img { width:54px; height:54px; }
+.detail div { padding-left:14px; border-left:2px solid var(--accent); }
+.detail h2 { font:650 1.25rem Rubik,Arial,sans-serif; margin-bottom:3px; }
+.button { display:inline-flex; align-items:center; min-height:44px; padding:10px 18px; margin-top:12px; color:var(--bg); background:var(--accent); border-radius:4px; box-shadow:4px 4px 0 #0d0518; text-decoration:none; font-size:.9rem; }
+@media (max-width:700px) {
+  main { width:min(100% - 32px,560px); padding-top:28px; }
+  .roster { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .profile { grid-template-columns:1fr; gap:16px; }
+  .art { width:min(70%,280px); margin:auto; }
+  .bio { padding:18px; }
+  .idea { gap:12px; }
+}
+@media (prefers-reduced-motion:reduce) { .flip, .nickname { transition:none; } }
